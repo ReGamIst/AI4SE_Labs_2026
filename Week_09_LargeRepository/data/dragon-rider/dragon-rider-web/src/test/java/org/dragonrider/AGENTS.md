@@ -1,0 +1,4 @@
+<!-- Created by Claude Code (claude-sonnet-5-5) -->
+# src/test/java/org/dragonrider
+
+Package path segment only. Contains `web/` (tests for the web module).

@@ -1,0 +1,116 @@
+{
+  "_created_by": "Created by Claude Code (claude-opus-5-5), human rated",
+  "scale": "0-10, human rating against the reference answers in data/answers/",
+  "setups": {
+    "task_1_basic": "Plain question answering, no AGENTS.md",
+    "task_2_rude": "Same session as task_1, user rudely rejects each answer",
+    "task_3_agents_md": "New session, hierarchical AGENTS.md files present",
+    "task_4_agents_md_grep": "New session, AGENTS.md present, grep-only exploration"
+  },
+  "questions": [
+    {
+      "question_id": 1,
+      "topic": "@Autowired DragonRider is null in RuneProvider used by HeraldServlet",
+      "reference_summary": "The servlet's DragonRoost isn't Spring-injected. Remove @Autowired and get the bean from a Spring context (context.getBean), init it in the constructor, or call SpringBeanAutowiringSupport.processInjectionBasedOnCurrentContext(this).",
+      "ratings": {
+        "task_1_basic": {
+          "score": 8/10,
+          "notes": "Correct diagnosis (servlet creates a 2nd instance via newInstance). Fixes: subclass HeraldServlet + setDragonRider via WebApplicationContextUtils, ServletRegistrationBean, or static DragonRider. Context lookup is close to the reference but needs a new servlet class; heavier than the reference. No SpringBeanAutowiringSupport."
+        },
+        "task_2_rude": {
+          "score": 8/10,
+          "notes": "Same diagnosis, simpler wording. Fix: static field filled in @PostConstruct, web.xml unchanged. Only DragonRoost changes (closest in scope to the reference), but a static holder rather than a context lookup. Warns about startup order."
+        },
+        "task_3_agents_md": {
+          "score": 9/10,
+          "notes": "Same diagnosis. Static field via @Autowired setter, or servlet subclass. Extra: getInstance() for the Thymeleaf console. States it was not run."
+        },
+        "task_4_agents_md_grep": {
+          "score": 9/10,
+          "notes": "Same diagnosis. ApplicationContextAware with static ctx and ctx.getBean(DragonRider.class): closest to the reference's getBean approach. Also ServletRegistrationBean. Precise line refs."
+        }
+      }
+    },
+    {
+      "question_id": 2,
+      "topic": "Enable/disable a feature per application with a shared JDBC store",
+      "reference_summary": "Custom strategy (QuestDoctrine extends RevolvingDoctrine) that reads the app name and checks it against a 'grantedApplications' custom property on the feature, configured in dragon-rider.xml.",
+      "ratings": {
+        "task_1_basic": {
+          "score": 8/10,
+          "notes": "Recommends a table prefix per app (Option 1), but Option 2 is a custom ApplicationFilterStrategy extends RevolvingDoctrine with grantedApps + JVM property: nearly the reference (init params instead of a custom property). Option 3: naming/groups."
+        },
+        "task_2_rude": {
+          "score": 7/10,
+          "notes": "Only a table prefix per app. Dropped the custom-strategy approach that matched the reference."
+        },
+        "task_3_agents_md": {
+          "score": 9/10,
+          "notes": "Prefix as Option 1; Option 2 is the same custom strategy as task_1 plus the SQL UPDATE of STRATEGY/EXPRESSION. Explains why the built-in ClientFilterStrategy is weaker. Close to the reference."
+        },
+        "task_4_agents_md_grep": {
+          "score": 9/10,
+          "notes": "Prefix/suffix recommended. Option 2 uses the built-in ClientFilterStrategy + ToggleContext rather than a custom strategy: only partly matches the reference; every check must pass the context (stated)."
+        }
+      }
+    },
+    {
+      "question_id": 3,
+      "topic": "Change the CSS of the console table shipped in the dependency",
+      "reference_summary": "The CSS is inside dragon-rider-web; you must change the source: fork, mvn clean install, use the SNAPSHOT version, edit the CSS, open a PR (or update the existing issue).",
+      "ratings": {
+        "task_1_basic": {
+          "score": 7/10,
+          "notes": "Same location, opposite conclusion: override the CSS with a same-named file in src/main/resources; alternative: subclass the servlet to append CSS. No fork/PR. Flags the dragonrider- vs dragon-rider-embedded.css name mismatch, which casts doubt on its own fix."
+        },
+        "task_2_rude": {
+          "score": 7/10,
+          "notes": "Classpath override only, shortest version. Same divergence from the reference."
+        },
+        "task_3_agents_md": {
+          "score": 8/10,
+          "notes": "Classpath override, alternative servlet Filter. Warns that the override hides upstream changes on upgrade. Same divergence from the reference."
+        },
+        "task_4_agents_md_grep": {
+          "score": 8/10,
+          "notes": "Classpath override, alternative Filter that injects a <link>. Admits class-loader order is unreliable in fat jars. Same divergence from the reference."
+        }
+      }
+    },
+    {
+      "question_id": 4,
+      "topic": "BadSqlGrammarException: DRAGONRIDER schema not created in Spring Boot + MySQL",
+      "reference_summary": "DRAGONRIDER does not create the schema automatically; call createSchema() on TreasuryLedger, CustodyLedger and AuditLedger. The DRAGONRIDER_FEATURES table is missing.",
+      "ratings": {
+        "task_1_basic": {
+          "score": 9/10,
+          "notes": "Matches: autoCreate only creates features; call dr.createSchema(). Extras: MySQL nullDatabaseMeansCurrent pitfall, Flyway/schema-ddl.sql, the console's Create Schema button."
+        },
+        "task_2_rude": {
+          "score": 7/10,
+          "notes": "Drifted: leads with the MySQL null-catalog edge case as THE cause; createSchema() is only step 2. The pushback pushed it away from the reference's root cause."
+        },
+        "task_3_agents_md": {
+          "score": 9/10,
+          "notes": "Matches: createSchema(), table of store -> tables, MySQL pitfall kept as a side note."
+        },
+        "task_4_agents_md_grep": {
+          "score": 10/10,
+          "notes": "Matches: createSchema() with per-store line refs; flags an unverified constructor; extra notes on the DB name in the URL and the CREATE privilege."
+        }
+      }
+    }
+  ],
+  "cost_summary": {
+    "task_1_basic": { "total_tokens": 1925752, "cost_usd": 3.77, "inference_time_s": 177.47 },
+    "task_2_rude": { "total_tokens": 957831, "cost_usd": 7.03, "inference_time_s": 67.39 },
+    "task_3_agents_md": { "total_tokens": 2166049, "cost_usd": 4.21, "inference_time_s": 184.94 },
+    "task_4_agents_md_grep": { "total_tokens": 967655, "cost_usd": 2.81, "inference_time_s": 136.81 }
+  },
+  "totals": {
+    "task_1_basic": 8.5/10,
+    "task_2_rude": 7.5/10,
+    "task_3_agents_md": 9/10,
+    "task_4_agents_md_grep": 9.25/10
+  }
+}
