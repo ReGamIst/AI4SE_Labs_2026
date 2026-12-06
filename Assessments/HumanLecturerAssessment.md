@@ -45,3 +45,19 @@
 | OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
 | OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
 | OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+# Week 05 Designing
+- Awarded: 4.5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 1.5b
+- Commentary: notes on each architecture are very detailed - I'd like to believe it came from more than single prompt; nice that you inquired about differences between architectures
+
+## Task 2
+- Awarded: 1b
+- Commentary: the ADR has the most parts it should have; the decision is nicely explicit, but the reason why it was chosen is missing, "so modules could later be extracted" is not reasoning, it's more like high-level implementation plan
+
+## Task 3
+- Awarded: 2b
+- Commentary: pity that you did not see much difference with the skill - perhaps you had a strong model, a skill is what is supposed to help you much easier (less interaction, less detailed prompts) revisits of a path that was difficult to walk when you walked it the first time; the skill is very detailed, nice that you require conversation record - we originally wanted it as basis for creating the skill and lecturer's assessment, but can be useful for auditing even on re-runs; quality checks section is good to have; the last 'Style' section is a very nice touch; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
