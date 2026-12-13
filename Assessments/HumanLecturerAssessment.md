@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: pity that you did not see much difference with the skill - perhaps you had a strong model, a skill is what is supposed to help you much easier (less interaction, less detailed prompts) revisits of a path that was difficult to walk when you walked it the first time; the skill is very detailed, nice that you require conversation record - we originally wanted it as basis for creating the skill and lecturer's assessment, but can be useful for auditing even on re-runs; quality checks section is good to have; the last 'Style' section is a very nice touch; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 6b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI commands are the most reasonable option here, so nice
+
+## Task 2
+- Awarded: 1b
+- Commentary: AST-based (code-unit-aware) chunking with size-based fallback is exactly the kind of thing we'd want to see here; personally I think headers of a code unit do not necessarilly
+
+## Task 3
+- Awarded: 2b
+- Commentary: great that you use an embedding model; cool that you delve into the task and make a comparison of embeddings methods (TF-IDF is frequently used, LSA mention is nice because it is less frequent - In ancient times, I had built my own LSA vectors from a large corpus, the computations took weeks on CPU) and retrieval configurations; nice touch with the role option and explicit ranking formula; npz is okay for storage, vector database would have been more interesting
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine for vector similarity is the default, but usually also the best, so nice
+
+## Task 5
+- Awarded: 1b
+- Commentary: great that all the test cases worked with your setup
+
+## Bonus 1
+- Awarded: 1b
+- Commentary: super cool that you base your proposal on empirical findings reported in papers (a random check I did hints that neither the papers nor their contents are hallucinated); structural lookup as primary context retrieval is a very reasonable choice; RAG may provide extra information that cannot be deterministically discovered, such as reposiotory-level consistency; cool that you analysed the influence of chunk count; your idea of a method appearing in different forms is nice; great remark about need to sandbox the codes
