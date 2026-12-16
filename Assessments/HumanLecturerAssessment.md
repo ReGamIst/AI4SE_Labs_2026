@@ -89,3 +89,37 @@
 ## Bonus 1
 - Awarded: 1b
 - Commentary: super cool that you base your proposal on empirical findings reported in papers (a random check I did hints that neither the papers nor their contents are hallucinated); structural lookup as primary context retrieval is a very reasonable choice; RAG may provide extra information that cannot be deterministically discovered, such as reposiotory-level consistency; cool that you analysed the influence of chunk count; your idea of a method appearing in different forms is nice; great remark about need to sandbox the codes
+
+# Week 08 Dissecting
+- Awarded: 6b out of 5b
+- Commentary: task4 - I also found https://github.com/anthropics/claude-code/issues/27359 but perhaps overkill for this lab - a custom agent is a good option; task 10 - you don’t mention chat interfaces (outside your harness) - you don't use them at all? Do you commonly try spawning subagents (weak model as subagent for big task, strong(expensive) model for orchestration)?
+
+## Task 1 - System prompt
+- Awarded: 0.5b
+
+## Task 2 - Slash command
+- Awarded: 0.5b
+
+## Task 3 - AGENTS.md
+- Awarded: 0.5b
+
+## Task 4 - Profile / mode
+- Awarded: 0.5b
+
+## Task 5 - Skill
+- Awarded: 0.5b
+
+## Task 6 - Subagents
+- Awarded: 0.5b
+
+## Task 7 - MCP tools
+- Awarded: 0.5b
+
+## Task 8 - Rules
+- Awarded: 0.5b
+
+## Task 9 - Stored configuration
+- Awarded: 1b
+
+## Task 10 - Bonus: typical LLM workflow
+- Awarded: 1b
