@@ -123,3 +123,22 @@
 
 ## Task 10 - Bonus: typical LLM workflow
 - Awarded: 1b
+
+# Week 09 Large Repository
+- Awarded: 5b out of 5b
+- Commentary: cool that you invoke agent via code to ensure more trustworthy comparison; nice that you also include explanation of your scores; nice that grep+agents worked well for you; you are right about the cost to obtain the agents.md files - it makes sense particularly if you intend to perform a lot of tasks/ask a lot of questions about the repository - after certain threshold, the savings can be huge; hope the token consumption did not cause you too much trouble on that day; pity that the rude disappointed - maybe it would help if the task was difficult enough for Sonnet/Opus to provide weak answer in 'basic' (or any other mode) first; the rude mostly helps when your agent jams and refuses to respect some rules or constraints (recently, mine refused to stop trying to access external directories despite repeated instructions not to until I wrote 'F*ck!!!'); the experiment's size/relevance is limited, the assignment was trying to be mindful of your tokens, hopefully you will keep these approaches in mind in future
+
+## Task 1 - Basic
+- Awarded: 1b
+
+## Task 2 - Rude
+- Awarded: 1b
+
+## Task 3 - Hierarchic Agents.md
+- Awarded: 1b
+
+## Task 4 - Hierarchic Agents.md + Grep
+- Awarded: 1b
+
+## Task 5 - Comparison
+- Awarded: 1b
